@@ -1,0 +1,19 @@
+# Runtime scripts checked by gs-ci scripts/check-gd-perf.py (tools/gd_perf_lint.py).
+# One fnmatch glob per line over tracked paths. Baseline: ci/efficiency/gd-perf.tsv (shrink only).
+addons/gs_matchmaking/gs_matchmaking_config.gd
+addons/gs_matchmaking/gs_matchmaking_plugin.gd
+addons/gs_matchmaking/net/gs_mm_backbone.gd
+addons/gs_matchmaking/queue/gs_mm_balance.gd
+addons/gs_matchmaking/queue/gs_mm_match.gd
+addons/gs_matchmaking/queue/gs_mm_playlist.gd
+addons/gs_matchmaking/queue/gs_mm_queue.gd
+addons/gs_matchmaking/queue/gs_mm_ticket.gd
+addons/gs_matchmaking/rating/gs_mm_glicko2.gd
+addons/gs_matchmaking/rating/gs_mm_rating.gd
+addons/gs_matchmaking/rating/gs_mm_rating_store.gd
+addons/gs_matchmaking/rating/gs_mm_rating_store_file.gd
+addons/gs_matchmaking/runtime/gs_matchmaker.gd
+addons/gs_matchmaking/runtime/gs_mm_allocator_list.gd
+
+# Run once or per event (specs, validation, parsing, serialization), not per frame:
+cold+: ^(from_.*|to_.*|describe.*|specs|cvar_specs|set_cvar|follow_cvars|validate.*|parse_.*|_parse_.*|serialize.*|deserialize.*|save.*|_save.*|open.*|close.*|start.*|stop.*|connect.*|disconnect.*)$
