@@ -4,9 +4,23 @@ Skill-based matchmaking for a Godot 4 game. Players and parties queue, the queue
 
 > A [GameSpice](https://gamespice.net) addon, MIT licensed and built with Claude Code. The headless suites are `examples/matchmaking_selftest.tscn` and `examples/cfg_selftest.tscn`. The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers; none of them queues through this addon yet.
 
-## Install
+## Install / Getting started
 
 Copy `addons/gs_matchmaking/` and gs-core's `addons/gs_core/` into your project and enable gs-matchmaking under **Project > Project Settings > Plugins**. gs-party is not needed (a party is a ticket with several ids on it), and gs-auth's client is used when present.
+
+```bash
+git clone https://github.com/gamespice-platform/matchmaking
+cp -r matchmaking/addons/gs_matchmaking your-project/addons/   # then enable the plugin
+```
+
+## What it does
+
+| Topic | What it does |
+| --- | --- |
+| Ratings: Glicko-2, one per queue | number treats a newcomer and a thousand-game veteran on the same number as the same player, and puts the newcomer against people who will flatten them for the twenty games it takes that number to move. |
+| Accepting a match | A found match waits for everyone to accept. |
+| The website | On TMC the website computes ratings, not the game server, because ratings decide who other people are made to play against. |
+| More | [docs/design.md](docs/design.md) explains the choices. |
 
 ## Ratings: Glicko-2, one per queue
 
@@ -101,6 +115,11 @@ Zee's Games is a collection of games I made on GameSpice, for demonstration and 
 No shipped game uses it yet; the example scene shows it.
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
+
+## Documentation
+
+- [`docs/backbone-contract.md`](docs/backbone-contract.md): The backbone contract.
+- [`docs/design.md`](docs/design.md): GameSpice Matchmaking design.
 
 ## Status
 
