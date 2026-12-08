@@ -102,11 +102,7 @@ No shipped game uses it yet; the example scene shows it.
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
 
-## Licence
-
-MIT. See [LICENSE](LICENSE).
-
-## Status: work in progress
+## Status
 
 GameSpice is large and still a big work in progress, in active development. A lot of it works, but it is not ready for general use yet. APIs, addon versions and layouts can change, so expect rough edges and breaking changes. No dates are promised.
 
@@ -114,6 +110,9 @@ It is also a very large codebase: 94 public repositories in this organisation, m
 
 - Works today: Skill-based matchmaking for a Godot 4 game. Players and parties queue, the queue finds a fair match in a region everyone can reach, everyone accepts, a server is found, and the result moves everybody's rating.
 - Tested: headless suites `matchmaking_selftest.tscn`, `cfg_selftest.tscn`.
-- In use: games in Zee's Games run it on live servers.
 - Not ready: the API is still moving; the latest tag is `v0.1.12` and any tag can still bring breaking changes.
 - Problems and plans: [issue tracker](https://github.com/gamespice-platform/matchmaking/issues).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
