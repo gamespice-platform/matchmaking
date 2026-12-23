@@ -83,6 +83,10 @@ var client: Object = null
 var store: GSMmRatingStore = null
 
 var _pending: Array = []
+
+## A [method flush] is waiting on the site.
+var _flushing: bool = false
+
 ## Every queue [method define] has declared, by id: the row it sent, so a result filed
 ## against a queue the site has not heard of yet can declare it and go again.
 var _declared: Dictionary = {}
@@ -304,13 +308,19 @@ func submit(playlist_id: StringName, match_id: String, sides: Array, placements:
 ## may pass later (unreachable, 5xx, 429, a credential or route problem). One the site
 ## refused outright ([method is_refused]: a 400, a queue still undeclared) would be refused
 ## every time and hold every result behind it, so it is let go, counted in [member refused].
+##
+## One at a time: called while another flush is still waiting on the site, it does nothing
+## and answers 0, so no result is sent twice.
 func flush() -> GSResult:
+	if _flushing:
+		return GSResult.success(0)
+	_flushing = true
 	var done := 0
 	while not _pending.is_empty():
 		var body: Dictionary = _pending[0]
 		var raw := await _post_submit(body)
 		if not raw.ok and is_refused(raw):
-			_pending.pop_front()
+			_forget(body)
 			refused += 1
 			GSLog.warn(CHANNEL, "a kept result was refused by the backbone and is let go", {
 				"playlist": str(body.get("playlist", "")), "match": str(body.get("matchId", "")),
@@ -319,11 +329,23 @@ func flush() -> GSResult:
 			continue
 		var res := _explain(raw, SCOPE_WRITE)
 		if not res.ok:
+			_flushing = false
 			return res if done == 0 else GSResult.success(done)
-		_pending.pop_front()
+		_forget(body)
 		_absorb(StringName(str(body.get("playlist", ""))), res.value)
 		done += 1
+	_flushing = false
 	return GSResult.success(done)
+
+
+## Drops the very [param body] that was sent. Not simply the first: while it was on its way,
+## [method submit] may have pushed it out past [member max_pending], and the first is now a
+## result nobody has sent.
+func _forget(body: Dictionary) -> void:  # perf-lint: allow untyped_array one kept result, once per site answer
+	for i in _pending.size():
+		if is_same(_pending[i], body):
+			_pending.remove_at(i)
+			return
 
 
 ## Pulls current ratings for [param player_ids] into [member store], [constant READ_BATCH]

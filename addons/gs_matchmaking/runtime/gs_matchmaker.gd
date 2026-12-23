@@ -24,6 +24,16 @@ extends Node
 const CHANNEL := "matchmaking"
 const SERVICE := &"gs_matchmaker"
 
+## A match waiting for its server, and the ids of its tickets cancelled meanwhile.
+class Placing:
+	extends RefCounted
+	var m: GSMmMatch
+	var left: Dictionary[String, bool] = {}
+
+	func _init(p_m: GSMmMatch) -> void:
+		m = p_m
+
+
 ## A ticket entered a queue.
 signal queued(ticket: GSMmTicket)
 ## A ticket left a queue without being matched: cancelled, or dropped by a failed accept.
@@ -63,6 +73,10 @@ var _queues: Dictionary = {}
 
 ## match id -> {m, deadline, accepted: Dictionary player -> true}
 var _pending: Dictionary = {}
+
+## match id -> [Placing], while [member allocator] is asked for a server. Its players are in no queue, and still may not join one: the match may be about
+## to be theirs, or their ticket about to go back.
+var _placing: Dictionary[String, Placing] = {}
 
 ## player id -> Unix seconds until which they may not queue.
 var _cooldowns: Dictionary = {}
@@ -184,6 +198,8 @@ func enqueue(ticket_id: String, playlist_id: StringName, player_ids: PackedStrin
 			return GSResult.fail(GSError.CODE_CONFLICT, "Somebody on this ticket is already queued.", pid)
 		if _in_pending(pid) != "":
 			return GSResult.fail(GSError.CODE_CONFLICT, "Somebody on this ticket has a match waiting.", pid)
+		if _is_placing(pid):
+			return GSResult.fail(GSError.CODE_CONFLICT, "Somebody on this ticket has a match being placed.", pid)
 
 	var members := []
 	for pid in player_ids:
@@ -198,11 +214,18 @@ func enqueue(ticket_id: String, playlist_id: StringName, player_ids: PackedStrin
 	return GSResult.success(t)
 
 
+## Takes a ticket out of its queue. One whose match is being placed right now is not put back
+## if no server is found; if one is found the match goes ahead, everybody having accepted it.
 func cancel(ticket_id: String) -> bool:
 	for q in _queues.values():
 		if (q as GSMmQueue).remove(ticket_id) != null:
 			left_queue.emit(ticket_id, "cancelled")
 			return true
+	for p in _placing.values():
+		for t in (p as Placing).m.tickets():
+			if (t as GSMmTicket).id == ticket_id:
+				(p as Placing).left[ticket_id] = true
+				return true
 	return false
 
 
@@ -289,8 +312,9 @@ func decline(match_id: String, player_id: String) -> GSResult:
 
 func _expire_pending(now: float) -> void:
 	for id in _pending.keys():
-		var p: Dictionary = _pending[id]
-		if float(p["deadline"]) > now:
+		# A listener of an earlier one's signals may have ended this one.
+		var p: Dictionary = _pending.get(id, {})  # perf-lint: allow alloc once per offered match, a handful
+		if p.is_empty() or float(p["deadline"]) > now:
 			continue
 		_pending.erase(id)
 		var m: GSMmMatch = p["m"]
@@ -307,7 +331,9 @@ func _expire_pending(now: float) -> void:
 ##
 ## [b]A whole party leaves if one member did not accept.[/b] Requeueing the rest of it
 ## would split it, which is the one thing the queue promises never to do.
-func _fall_through(m: GSMmMatch, guilty: Dictionary, reason: String) -> void:
+##
+## [param left] holds the ids of tickets cancelled meanwhile, which do not go back either.
+func _fall_through(m: GSMmMatch, guilty: Dictionary, reason: String, left: Dictionary = {}) -> void:  # perf-lint: allow alloc once per match that fell through
 	var now := _now()
 	var requeued := PackedStringArray()
 	for t_v in m.tickets():
@@ -323,21 +349,31 @@ func _fall_through(m: GSMmMatch, guilty: Dictionary, reason: String) -> void:
 					_cooldowns[pid] = now + pl.decline_cooldown_sec
 			left_queue.emit(t.id, reason)
 			continue
+		if left.has(t.id):
+			left_queue.emit(t.id, "cancelled")  # perf-lint: allow emit_in_loop once per ticket of a failed match
+			continue
 		# Original enqueued_at is kept on the ticket, so this is a return to the front.
 		var q: GSMmQueue = queue_for(t.playlist)
-		if q.add(t).ok:
+		var back := q.add(t)
+		if back.ok:
 			requeued.append(t.id)
+		else:
+			GSLog.warn(CHANNEL, "a ticket could not go back in its queue", {"ticket": t.id, "why": back.error.message})  # perf-lint: allow all a ticket refused, rare
+			left_queue.emit(t.id, reason)  # perf-lint: allow emit_in_loop once per ticket of a failed match
 	GSLog.info(CHANNEL, "match fell through", {"match": m.id, "reason": reason, "requeued": requeued.size()})
 	match_cancelled.emit(m, reason, requeued)
 
 
 func _finish(m: GSMmMatch) -> void:
 	if allocator != null and allocator.has_method("allocate"):
+		var placing := Placing.new(m)  # perf-lint: allow alloc once per finished match
+		_placing[m.id] = placing
 		var res: Variant = await allocator.call("allocate", m)
+		_placing.erase(m.id)
 		if res is GSResult and not (res as GSResult).ok:
 			# Nobody did anything wrong, so nobody is cooled down: everybody goes back in.
 			GSLog.warn(CHANNEL, "no server for a match", {"match": m.id, "detail": str((res as GSResult).error)})
-			_fall_through(m, {}, "no server was free")
+			_fall_through(m, {}, "no server was free", placing.left)
 			return
 		if res is GSResult and (res as GSResult).value is Dictionary:
 			m.allocation = (res as GSResult).value
@@ -462,6 +498,13 @@ func _in_pending(player_id: String) -> String:
 		if m.player_ids().has(player_id):
 			return str(id)
 	return ""
+
+
+func _is_placing(player_id: String) -> bool:
+	for p in _placing.values():
+		if (p as Placing).m.player_ids().has(player_id):
+			return true
+	return false
 
 
 func _now() -> float:

@@ -16,8 +16,9 @@ extends Node
 ## [/codeblock]
 
 const SECTIONS := 10
-const CHECKS := 148
+const CHECKS := 160
 const AtomicChecks := preload("res://examples/matchmaking_atomic_checks.gd")
+const OverlapChecks := preload("res://examples/matchmaking_overlap_checks.gd")
 
 var _passed := 0
 var _failed := 0
@@ -380,6 +381,7 @@ func _test_accept_step() -> void:
 	alloc.release(m.id)
 	_check(alloc.free_count("eu") == 1, "and a released server is free again")
 	mm.queue_free()
+	await OverlapChecks.placing(self, _matchmaker())
 
 
 ## A ticket is queued by id at the stored rating, once, and max_tickets caps the queue (0 = unlimited).
@@ -532,6 +534,8 @@ func _test_backbone() -> void:
 		crowd.append("p%d" % i)
 	await bb.refresh(&"duel", crowd)
 	_check(fake.posts.size() == 3 and str(fake.posts[2][1]["players"]).split(",").size() == 50, "and two hundred and fifty ratings are read a hundred at a time")
+
+	await OverlapChecks.flushes(self, FakeBackbone.new())
 
 
 # --- 9 ----------------------------------------------------------------------

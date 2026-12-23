@@ -59,5 +59,5 @@ The site answers a submit for an undeclared queue with a 404 (`No playlist …`)
 - **Backfill.** Filling a match that lost a player is a different search (one side, one gap, a match already running) and wants its own rules about who may be dropped into a losing side.
 - **Short matches.** Starting with fewer than a full set after a long wait. A decision per game, and one that changes what a rating means.
 - **Role queues.** A ticket with roles is a constraint on the balancer; the balancer is where it would go.
-- **An orchestrator.** `allocator` is one method. A fleet that starts servers on demand writes its own.
+- **An orchestrator.** `allocator` is one method, which may take its time: until it answers, the match's players cannot queue again, and a ticket cancelled meanwhile does not go back if there is no server. A fleet that starts servers on demand writes its own.
 - **Where the service runs.** A lobby server, a hub process or, later, the site's worker. The node holds no socket so that it can be any of them.
