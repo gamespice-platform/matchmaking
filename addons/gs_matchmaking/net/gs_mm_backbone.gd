@@ -3,14 +3,12 @@ extends RefCounted
 
 ## The TMC backbone as the authority on ratings: results go up, ratings come back.
 ##
-## [b]Written ahead of its endpoints.[/b] website-city has parties, statistics and
-## leaderboards and has no skill rating of any kind yet; the contract this speaks is in
-## [code]docs/backbone-contract.md[/code] in this repository, shaped like the stats
-## routes GameSpice Stats already uses so that the site half is a copy of a pattern it already
-## has rather than a new one. A site without the routes answers every call with a 404 page
-## (told apart from the site's own "no such playlist" 404 in [method _explain]) and the
-## local store keeps working, which is the state a self-hosted ranked server is in
-## permanently.
+## The site serves these under [code]/api/integration/v1/rating[/code]; the contract is
+## in [code]docs/backbone-contract.md[/code] in this repository, shaped like the stats
+## routes GameSpice Stats uses. A site without the routes (an older deployment) answers
+## every call with a 404 page (told apart from the site's own "no such playlist" 404 in
+## [method _explain]) and the local store keeps working, which is the state a self-hosted
+## ranked server is in permanently.
 ##
 ## [b]The site rates, the game does not.[/b] A game server that computed ratings and filed
 ## the numbers could file any numbers, and ratings are the one figure here that decides
