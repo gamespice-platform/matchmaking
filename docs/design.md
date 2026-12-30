@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # GameSpice Matchmaking design
 
 Why the matchmaker is shaped the way it is, and why the obvious alternative is wrong at each point. The site half is in [backbone-contract.md](backbone-contract.md); the rules are one line each in [CLAUDE.md](../CLAUDE.md).

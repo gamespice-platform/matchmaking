@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # The backbone contract
 
 The rating routes on website-city that `GSMmBackbone` speaks, the rules both sides check, and what each failure means. The rules are one line each in [CLAUDE.md](../CLAUDE.md).
