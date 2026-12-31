@@ -1,5 +1,5 @@
 class_name GSMatchmaker
-extends Node
+extends GSSimMatchmakerNode
 
 ## The matchmaking service: queues, the accept step, placing a match on a server, and
 ## rating the result.
@@ -149,16 +149,6 @@ func queue_for(playlist_id: StringName) -> GSMmQueue:
 	return _queues.get(playlist_id)
 
 
-func _process(delta: float) -> void:
-	if not _started:
-		return
-	_since_pass += delta
-	if _since_pass < config.pass_interval_sec:
-		return
-	_since_pass = 0.0
-	run_pass()
-
-
 # --- Queueing ----------------------------------------------------------------
 
 ## Queues [param player_ids] together. One id is a solo player; several are a party that
@@ -244,25 +234,7 @@ func rating_of(player_id: String, playlist_id: StringName, now: float = -1.0) ->
 
 ## One pass over every queue, plus expiring accept steps. Returns the matches found.
 func run_pass() -> Array:
-	var now := _now()
-	_expire_pending(now)
-
-	var found := []
-	for q in _queues.values():
-		var queue: GSMmQueue = q
-		var formed := queue.form(now)
-		_note_budget(queue)
-		for m_v in formed:
-			var m: GSMmMatch = m_v
-			found.append(m)
-			GSLog.info(CHANNEL, "match found", m.describe())
-			if queue.playlist.accept_timeout_sec <= 0.0:
-				_finish(m)
-			else:
-				var deadline := now + queue.playlist.accept_timeout_sec
-				_pending[m.id] = {"m": m, "deadline": deadline, "accepted": {}}
-				match_found.emit(m, deadline)
-	return found
+	return native_pass()
 
 
 func _note_budget(queue: GSMmQueue) -> void:

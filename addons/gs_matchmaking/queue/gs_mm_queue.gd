@@ -35,6 +35,7 @@ const SEARCH_BUDGET := 4000
 ## Searches that ran out of [member GSMmPlaylist.search_budget] (cumulative). GSMatchmaker
 ## warns when it moves, so an anchor left waiting by the budget is never silent.
 var budget_exhausted: int = 0
+const _MM_MATCH := preload("gs_mm_match.gd")
 
 var playlist: GSMmPlaylist = null
 
