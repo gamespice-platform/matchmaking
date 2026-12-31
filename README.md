@@ -1,6 +1,6 @@
 [![Matchmaking - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/matchmaking/main/docs/banner.png)](https://moddingcommunity.com/a/72-gs-matchmaking)
 
-Skill-based matchmaking for a Godot 4 game. Players and parties queue, the queue finds a fair match in a region everyone can reach, everyone accepts, a server is found, and the result moves everybody's rating. It needs only [GameSpice Core](https://github.com/gamespice-platform/core). Part of TMC's open source [**GameSpice**](https://gamespice.net) collection (MIT licence).
+Skill-based matchmaking for a Godot 4.7+ game. Players and parties queue, the queue finds a fair match in a region everyone can reach, everyone accepts, a server is found, and the result moves everybody's rating. It needs only [GameSpice Core](https://github.com/gamespice-platform/core). Part of TMC's open source [**GameSpice**](https://gamespice.net) collection (MIT licence).
 
 > A [GameSpice](https://gamespice.net) addon, MIT licensed and built with Claude Code. The headless suites are `examples/matchmaking_selftest.tscn` and `examples/cfg_selftest.tscn`. The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers; none of them queues through this addon yet.
 
