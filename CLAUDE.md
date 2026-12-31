@@ -29,7 +29,7 @@ Read the family [CLAUDE.md](../../CLAUDE.md) first, and [docs/backbone.md](../..
 | `net/gs_mm_backbone.gd` | `GSMmBackbone`: `define`, `submit`, `refresh`, `flush`, and the pre-send checks |
 | `gs_matchmaking_config.gd` | `GSMatchmakingConfig`: rating rules (`tau`, inactivity period, participation, leavers) |
 | `examples/matchmaking_selftest.tscn` | the suite: no network, no wall clock |
-| `examples/cfg_selftest.tscn` | `matchmaking.yml` through `GSMatchmakingConfig.load_cfg`: `cfg/addons/gs_matchmaking/`, `cfg/server/addons/gs_matchmaking/` over it, the flat `cfg/matchmaking.yml` shim (WARN once, removed 2026-12-31) |
+| `examples/cfg_selftest.tscn` | `matchmaking.yml` through `GSMatchmakingConfig.load_cfg`: `cfg/addon/gs_matchmaking/`, `cfg/server/addon/gs_matchmaking/` over it, the flat `cfg/matchmaking.yml` shim (WARN once, removed 2026-12-31) |
 
 Paths except `examples/` are in `addons/gs_matchmaking/`.
 

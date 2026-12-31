@@ -22,8 +22,8 @@ func _ready() -> void:
 
 func _run() -> void:
 	print("gs-matchmaking cfg self-test")
-	var addon_dir := "user://cfg/addons/" + FOLDER
-	var server_dir := "user://cfg/server/addons/" + FOLDER
+	var addon_dir := "user://cfg/addon/" + FOLDER
+	var server_dir := "user://cfg/server/addon/" + FOLDER
 	_clean(addon_dir, server_dir)
 	GSCfgLegacy.reset()
 
