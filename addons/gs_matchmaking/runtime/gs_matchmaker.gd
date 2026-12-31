@@ -83,7 +83,7 @@ var _cooldowns: Dictionary = {}
 
 var _since_pass: float = 0.0
 var _started: bool = false
-## Rate limit for the search-budget warning: last warn (msec) and exhaustions since it.
+## Rate limit for the native pass's search-budget warning: last warn (msec) and exhaustions since it.
 var _budget_warn_ms: int = -1
 var _budget_seen: Dictionary = {}
 
@@ -237,20 +237,6 @@ func run_pass() -> Array:
 	return native_pass()
 
 
-func _note_budget(queue: GSMmQueue) -> void:
-	var id := String(queue.playlist.id)
-	var before: int = _budget_seen.get(id, 0)
-	if queue.budget_exhausted == before:
-		return
-	var now_ms := Time.get_ticks_msec()
-	if _budget_warn_ms >= 0 and now_ms - _budget_warn_ms < 10000:
-		return
-	_budget_warn_ms = now_ms
-	_budget_seen[id] = queue.budget_exhausted
-	GSLog.warn(CHANNEL, "search budget ran out; anchors left waiting (raise playlist search_budget, 0 = unlimited)",
-		{"playlist": id, "since_warning": queue.budget_exhausted - before, "search_budget": queue.playlist.search_budget})
-
-
 func accept(match_id: String, player_id: String) -> GSResult:
 	var p: Dictionary = _pending.get(match_id, {})
 	if p.is_empty():
@@ -280,22 +266,6 @@ func decline(match_id: String, player_id: String) -> GSResult:
 	var guilty := {player_id: true}
 	_fall_through(m, guilty, "declined")
 	return GSResult.success(null)
-
-
-func _expire_pending(now: float) -> void:
-	for id in _pending.keys():
-		# A listener of an earlier one's signals may have ended this one.
-		var p: Dictionary = _pending.get(id, {})  # perf-lint: allow alloc once per offered match, a handful
-		if p.is_empty() or float(p["deadline"]) > now:
-			continue
-		_pending.erase(id)
-		var m: GSMmMatch = p["m"]
-		var accepted: Dictionary = p["accepted"]
-		var guilty := {}
-		for pid in m.player_ids():
-			if not accepted.has(pid):
-				guilty[pid] = true
-		_fall_through(m, guilty, "not everybody accepted")
 
 
 ## Tickets with nobody guilty on them go back in at their original time; tickets with
