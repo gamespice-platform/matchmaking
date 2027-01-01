@@ -66,7 +66,7 @@ var store: GSMmRatingStore = null
 var allocator: Object = null
 
 ## Unix seconds. Replaced by the suite so it can wait ten minutes in a millisecond.
-var clock_fn: Callable = func() -> float: return Time.get_unix_time_from_system()
+var clock_fn: Callable = GSSimStatic.of(&"GSSimClock", &"unix_time")
 
 ## playlist id -> GSMmQueue
 var _queues: Dictionary = {}
