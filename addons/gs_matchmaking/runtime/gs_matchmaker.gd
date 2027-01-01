@@ -145,6 +145,7 @@ func add_playlist(pl: GSMmPlaylist) -> GSResult:
 	return GSResult.success(null)
 
 
+# hot-script: rules runs on an event: once per enqueue, result or requeued ticket. Per-tick work here: WRITE IT IN RUST.
 func queue_for(playlist_id: StringName) -> GSMmQueue:
 	return _queues.get(playlist_id)
 
@@ -449,6 +450,7 @@ func _is_placing(player_id: String) -> bool:
 	return false
 
 
+# hot-script: rules runs on an event: callers only. Per-tick work here: WRITE IT IN RUST.
 func _now() -> float:
 	return float(clock_fn.call())
 

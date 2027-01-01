@@ -123,6 +123,7 @@ func players_per_match() -> int:
 
 
 ## The biggest party this queue takes, resolved.
+# hot-script: rules runs on an event: once per enqueue. Per-tick work here: WRITE IT IN RUST.
 func party_limit() -> int:
 	if max_party_size <= 0:
 		return team_size
