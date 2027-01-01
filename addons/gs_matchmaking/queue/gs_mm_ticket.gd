@@ -84,6 +84,7 @@ func size() -> int:
 	return members.size()
 
 
+# hot-script: hook asked by gs-sim only where a game overrides it. Per-tick work here: WRITE IT IN RUST.
 func member_ids() -> PackedStringArray:
 	var out := PackedStringArray()
 	for m in members:
@@ -124,6 +125,7 @@ func waited(now: float) -> float:
 	return maxf(0.0, now - enqueued_at)
 
 
+# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 func validate(pl: GSMmPlaylist) -> GSResult:
 	if id == "":
 		return GSResult.fail(GSError.CODE_INVALID, "a ticket with no id")

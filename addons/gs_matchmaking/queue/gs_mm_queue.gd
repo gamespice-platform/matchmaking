@@ -53,6 +53,7 @@ func _init(p_playlist: GSMmPlaylist = null) -> void:
 	playlist = p_playlist
 
 
+# hot-script: rules runs at load, on an event or for tools. Per-tick work here: WRITE IT IN RUST.
 func add(ticket: GSMmTicket) -> GSResult:
 	var ok := ticket.validate(playlist)
 	if not ok.ok:
