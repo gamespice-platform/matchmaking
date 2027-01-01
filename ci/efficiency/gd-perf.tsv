@@ -33,12 +33,7 @@ addons/gs_matchmaking/net/gs_mm_backbone.gd::submit::untyped_array	1
 addons/gs_matchmaking/net/gs_mm_backbone.gd::submit_problem::alloc	1
 addons/gs_matchmaking/net/gs_mm_backbone.gd::submit_problem::string_build	11
 addons/gs_matchmaking/net/gs_mm_backbone.gd::submit_problem::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_balance.gd::_exhaustive_two::alloc	4
-addons/gs_matchmaking/queue/gs_mm_balance.gd::_exhaustive_two::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_balance.gd::_greedy::alloc	5
-addons/gs_matchmaking/queue/gs_mm_balance.gd::_greedy::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_balance.gd::_improve_by_swaps::untyped_array	3
-addons/gs_matchmaking/queue/gs_mm_balance.gd::split::alloc	2
+addons/gs_matchmaking/queue/gs_mm_balance.gd::split::alloc	1
 addons/gs_matchmaking/queue/gs_mm_balance.gd::split::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_balance.gd::spread::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_match.gd::<members>::untyped_array	2
@@ -49,17 +44,7 @@ addons/gs_matchmaking/queue/gs_mm_match.gd::tickets::alloc	1
 addons/gs_matchmaking/queue/gs_mm_match.gd::tickets::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::site_id_problem::string_build	1
 addons/gs_matchmaking/queue/gs_mm_queue.gd::<members>::untyped_array	2
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_build_around::untyped_array	2
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_regions_for::alloc	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_regions_for::string_build	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_regions_for::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_search::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_try::alloc	3
-addons/gs_matchmaking/queue/gs_mm_queue.gd::_try::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_queue.gd::add::string_build	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::evaluate::alloc	3
-addons/gs_matchmaking/queue/gs_mm_queue.gd::evaluate::untyped_array	1
-addons/gs_matchmaking/queue/gs_mm_queue.gd::form::alloc	2
 addons/gs_matchmaking/queue/gs_mm_queue.gd::form::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_queue.gd::ordered::untyped_array	1
 addons/gs_matchmaking/queue/gs_mm_queue.gd::remove::string_build	1
@@ -89,8 +74,6 @@ addons/gs_matchmaking/rating/gs_mm_rating_store.gd::load_dict::untyped_array	1
 addons/gs_matchmaking/rating/gs_mm_rating_store.gd::to_dict::untyped_array	1
 addons/gs_matchmaking/rating/gs_mm_rating_store_file.gd::_write_shared_tmp::string_build	3
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::<members>::untyped_array	4
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::_expire_pending::alloc	1
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::_expire_pending::untyped_array	2
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_fall_through::alloc	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_fall_through::emit_in_loop	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_fall_through::untyped_array	1
@@ -98,7 +81,6 @@ addons/gs_matchmaking/runtime/gs_matchmaker.gd::_finish::alloc	2
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_finish::dynamic_call	2
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_finish::string_build	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_in_pending::string_build	1
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::_note_budget::alloc	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_now::dynamic_call	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::accept::alloc	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::accept::untyped_array	2
@@ -109,8 +91,6 @@ addons/gs_matchmaking/runtime/gs_matchmaker.gd::enqueue::alloc	3
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::enqueue::string_build	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::enqueue::untyped_array	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::report_result::untyped_array	3
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::run_pass::alloc	2
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::run_pass::emit_in_loop	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::run_pass::untyped_array	1
 addons/gs_matchmaking/runtime/gs_mm_allocator_list.gd::<members>::untyped_array	2
 addons/gs_matchmaking/runtime/gs_mm_allocator_list.gd::add_server::alloc	1
