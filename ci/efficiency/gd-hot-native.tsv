@@ -32,7 +32,6 @@ addons/gs_matchmaking/queue/gs_mm_match.gd::ticket_ids::hot_gdscript	4
 addons/gs_matchmaking/queue/gs_mm_match.gd::tickets::hot_gdscript	4
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::latency_after::hot_gdscript	1
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::of::hot_gdscript	6
-addons/gs_matchmaking/queue/gs_mm_playlist.gd::party_limit::hot_gdscript	3
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::players_per_match::hot_gdscript	1
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::quality_after::hot_gdscript	1
 addons/gs_matchmaking/queue/gs_mm_playlist.gd::site_id_problem::hot_gdscript	8
@@ -80,7 +79,6 @@ addons/gs_matchmaking/runtime/gs_matchmaker.gd::_finish::hot_gdscript	12
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_in_any_queue::hot_gdscript	5
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_in_pending::hot_gdscript	5
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_is_placing::hot_gdscript	4
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::_now::hot_gdscript	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_service_name::hot_gdscript	3
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::_ticket_count::hot_gdscript	4
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::accept::hot_gdscript	14
@@ -89,7 +87,6 @@ addons/gs_matchmaking/runtime/gs_matchmaker.gd::cancel::hot_gdscript	10
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::decline::hot_gdscript	10
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::enqueue::hot_gdscript	40
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::pending_count::hot_gdscript	1
-addons/gs_matchmaking/runtime/gs_matchmaker.gd::queue_for::hot_gdscript	1
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::rating_of::hot_gdscript	7
 addons/gs_matchmaking/runtime/gs_matchmaker.gd::run_pass::hot_gdscript	1
 addons/gs_matchmaking/runtime/gs_mm_allocator_list.gd::add_server::hot_gdscript	1
